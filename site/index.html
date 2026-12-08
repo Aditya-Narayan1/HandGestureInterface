@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d17" />
+    <meta name="description" content="Private, in-browser hand gesture recognition with YOLOv8, MediaPipe and an INT8 PTQ classifier." />
+    <title>Gesture Interface · Live Recognition</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="preconnect" href="https://storage.googleapis.com" crossorigin />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Gesture Interface home">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span>GESTURE<span class="brand-light">INTERFACE</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="local-pill"><i></i> Runs on your device</span>
+          <span class="divider"></span>
+          <span class="model-label">YOLOv8 <b>·</b> INT8 PTQ</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> REAL-TIME COMPUTER VISION</div>
+            <h1>Your hands.<br /><span>Your interface.</span></h1>
+            <p>Raise a hand and see a gesture recognized in real time. Camera frames stay in your browser; nothing is uploaded.</p>
+          </div>
+          <div class="hero-note">
+            <span class="note-icon" aria-hidden="true">✳</span>
+            <div><strong>Ready when you are</strong><small>Start the camera only when you want to verify a gesture.</small></div>
+          </div>
+        </section>
+
+        <section class="workspace" aria-label="Live gesture recognition">
+          <div class="camera-panel panel">
+            <div class="panel-heading">
+              <div>
+                <div class="section-kicker">LIVE VIEW</div>
+                <h2>Camera preview</h2>
+              </div>
+              <div class="camera-state" id="camera-state"><span class="state-dot"></span><span id="camera-state-text">CAMERA OFF</span></div>
+            </div>
+
+            <div class="camera-stage" id="camera-stage">
+              <video id="webcam" autoplay playsinline muted aria-label="Live webcam preview"></video>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div class="camera-placeholder" id="camera-placeholder">
+                <div class="hand-orbit" aria-hidden="true"><span class="orbit-ring ring-a"></span><span class="orbit-ring ring-b"></span><span class="hand-glyph">✋</span></div>
+                <strong>Your camera is off</strong>
+                <span>Start the camera to verify a hand gesture</span>
+              </div>
+              <div class="stage-corner top-left"><span class="corner-live" id="live-indicator"></span><span id="stage-label">STANDBY</span></div>
+              <div class="stage-corner bottom-right" id="backend-label">BROWSER INFERENCE</div>
+            </div>
+
+            <div class="camera-footer">
+              <div class="privacy-copy"><span class="shield" aria-hidden="true">⌑</span><span>Camera access stays local to this browser tab</span></div>
+              <div class="camera-actions">
+                <button class="button button-secondary" id="stop-camera" type="button" disabled>Turn camera off</button>
+                <button class="button button-primary" id="start-camera" type="button"><span class="button-play" aria-hidden="true">▶</span> Start camera</button>
+              </div>
+            </div>
+            <p class="inline-message" id="status-message" role="status" aria-live="polite">Ready · models load the first time you start the camera.</p>
+          </div>
+
+          <aside class="results-column">
+            <div class="result-panel panel">
+              <div class="section-kicker">GESTURE RECOGNITION</div>
+              <div class="result-head"><h2>What I see</h2><span class="live-tag" id="recognition-tag">WAITING</span></div>
+
+              <div class="gesture-result">
+                <div class="gesture-icon" id="gesture-icon" aria-hidden="true">✋</div>
+                <div class="gesture-copy">
+                  <span class="result-label">COMMON GESTURE</span>
+                  <strong id="common-gesture">Waiting for a hand</strong>
+                  <small id="common-confidence">—</small>
+                </div>
+              </div>
+              <div class="result-rule"></div>
+              <div class="gesture-copy asl-copy">
+                <span class="result-label">NUMERO ASL POSE · INT8 PTQ</span>
+                <strong id="asl-gesture">—</strong>
+                <small id="asl-confidence">Trained on the Numero alphabet images</small>
+              </div>
+
+              <div class="confidence-row"><span>Pose confidence</span><strong id="confidence-value">—</strong></div>
+              <div class="confidence-track"><span id="confidence-bar"></span></div>
+            </div>
+
+            <div class="metrics-panel panel">
+              <div class="panel-heading compact-heading"><div><div class="section-kicker">PIPELINE</div><h2>Live performance</h2></div><span class="spark-icon" aria-hidden="true">⌁</span></div>
+              <div class="metric-grid">
+                <div class="metric"><span>Frame processing</span><strong id="latency-value">— <small>ms</small></strong></div>
+                <div class="metric"><span>Processing rate</span><strong id="fps-value">— <small>fps</small></strong></div>
+              </div>
+              <div class="detector-status"><span class="detector-icon">◎</span><span><small>HAND CHECK</small><strong id="detector-value">MediaPipe · idle</strong></span><i class="detector-dot" id="detector-dot"></i></div>
+            </div>
+
+            <div class="model-stack panel">
+              <div class="section-kicker">RUNNING IN THIS PAGE</div>
+              <div class="stack-row"><span class="stack-number">01</span><span><strong>YOLOv8n</strong><small>Hand localization</small></span><span class="stack-badge">ONNX</span></div>
+              <div class="stack-row"><span class="stack-number">02</span><span><strong>MediaPipe</strong><small>21 hand landmarks</small></span><span class="stack-badge">WEB</span></div>
+              <div class="stack-row"><span class="stack-number">03</span><span><strong>Numero MLP</strong><small>Quantized gesture head</small></span><span class="stack-badge badge-int8">INT8</span></div>
+            </div>
+          </aside>
+        </section>
+
+        <section class="gesture-strip" aria-label="Common gestures supported">
+          <div class="strip-title"><span class="section-kicker">TRY THESE</span><strong>Common gestures</strong></div>
+          <div class="gesture-chip"><span>✊</span>Fist</div>
+          <div class="gesture-chip"><span>✋</span>Open palm</div>
+          <div class="gesture-chip"><span>✌</span>Victory</div>
+          <div class="gesture-chip"><span>👍</span>Thumbs up</div>
+          <div class="gesture-chip"><span>☝</span>Pointing up</div>
+          <div class="gesture-chip"><span>🤟</span>I love you</div>
+        </section>
+
+        <footer class="page-footer"><span>Gesture Interface <b>·</b> DLAC project</span><span>Browser camera access requires HTTPS or localhost.</span></footer>
+      </main>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

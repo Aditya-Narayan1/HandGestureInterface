@@ -1,0 +1,23 @@
+# Local Python environment and bytecode
+__pycache__/
+.venv/
+*.py[cod]
+
+# Large local image/video datasets and generated frame copies; rebuild as needed
+/data/
+!/data/
+/data/*
+!/data/numero_keypoints.npz
+
+# Model files not used by the YOLOv8 + MediaPipe + INT8 web pipeline
+models/*.joblib
+/models/yolo_training/**/weights/
+/models/yolo_hand.cfg
+/models/yolo_hand.weights
+
+# Codex-only workspace hooks; keep them out of the public project
+/.github/modernize/
+
+# Operating-system files
+.DS_Store
+Thumbs.db

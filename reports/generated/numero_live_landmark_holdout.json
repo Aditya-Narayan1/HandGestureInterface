@@ -1,0 +1,116 @@
+{
+  "dataset": "Hand Gesture Dataset Numero",
+  "holdout_images": 104,
+  "mediapipe_detected": 100,
+  "hand_detection_coverage": 0.9615384615384616,
+  "correct_among_detected": 85,
+  "accuracy_among_detected": 0.85,
+  "per_class": {
+    "A": {
+      "detected": 4,
+      "correct": 4
+    },
+    "B": {
+      "detected": 3,
+      "correct": 3
+    },
+    "C": {
+      "detected": 4,
+      "correct": 4
+    },
+    "D": {
+      "detected": 4,
+      "correct": 3
+    },
+    "E": {
+      "detected": 4,
+      "correct": 3
+    },
+    "F": {
+      "detected": 4,
+      "correct": 4
+    },
+    "G": {
+      "detected": 4,
+      "correct": 3
+    },
+    "H": {
+      "detected": 4,
+      "correct": 4
+    },
+    "I": {
+      "detected": 4,
+      "correct": 4
+    },
+    "J": {
+      "detected": 4,
+      "correct": 4
+    },
+    "K": {
+      "detected": 4,
+      "correct": 4
+    },
+    "L": {
+      "detected": 4,
+      "correct": 4
+    },
+    "M": {
+      "detected": 4,
+      "correct": 3
+    },
+    "N": {
+      "detected": 4,
+      "correct": 2
+    },
+    "O": {
+      "detected": 3,
+      "correct": 2
+    },
+    "P": {
+      "detected": 4,
+      "correct": 1
+    },
+    "Q": {
+      "detected": 4,
+      "correct": 3
+    },
+    "R": {
+      "detected": 4,
+      "correct": 3
+    },
+    "S": {
+      "detected": 4,
+      "correct": 4
+    },
+    "T": {
+      "detected": 3,
+      "correct": 3
+    },
+    "U": {
+      "detected": 4,
+      "correct": 4
+    },
+    "V": {
+      "detected": 4,
+      "correct": 3
+    },
+    "W": {
+      "detected": 4,
+      "correct": 4
+    },
+    "X": {
+      "detected": 4,
+      "correct": 3
+    },
+    "Y": {
+      "detected": 4,
+      "correct": 3
+    },
+    "Z": {
+      "detected": 3,
+      "correct": 3
+    }
+  },
+  "split": "stratified image holdout, seed=42; no subject IDs are supplied",
+  "coordinate_correction": "Reflected x coordinates to align MediaPipe output with the workbook annotation convention."
+}

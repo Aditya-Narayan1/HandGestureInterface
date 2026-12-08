@@ -1,0 +1,7 @@
+subject,gesture,video,sampled_hand_frames
+1,fist,data\video_clips\files\1\fist.mp4,11
+1,four,data\video_clips\files\1\four.mp4,12
+1,me,data\video_clips\files\1\me.mp4,11
+1,one,data\video_clips\files\1\one.mp4,9
+1,small,data\video_clips\files\1\small.mp4,17
+2,fist,data\video_clips\files\2\fist.mp4,9

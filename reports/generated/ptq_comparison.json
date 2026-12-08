@@ -1,0 +1,12 @@
+{
+  "method": "ONNX Runtime static post-training quantization (INT8, QDQ, MinMax calibration)",
+  "calibration_images": 512,
+  "fp32_test_accuracy": 1.0,
+  "int8_test_accuracy": 1.0,
+  "accuracy_delta_percentage_points": 0.0,
+  "fp32_file_mb": 1.124355,
+  "int8_file_mb": 0.299496,
+  "fp32_cpu_inference_p95_ms": 0.3059999999095453,
+  "int8_cpu_inference_p95_ms": 0.28031000019836944,
+  "note": "Timing is per image on this CPU; it is not camera-in-loop latency. Test split has no verified subject IDs."
+}

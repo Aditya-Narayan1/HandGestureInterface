@@ -1,0 +1,92 @@
+{
+  "archives": [
+    {
+      "path": "D:\\Gesture Recog Dataset.zip",
+      "archive_mb": 46.1,
+      "expanded_mb": 48.7,
+      "files": 7,
+      "kind": "video",
+      "subjects_detected": [
+        "1",
+        "2"
+      ],
+      "labels_or_folders": {
+        "fist": 2,
+        "four": 1,
+        "me": 1,
+        "one": 1,
+        "small": 1
+      }
+    },
+    {
+      "path": "D:\\Hand Gesture Dataset Numero.zip",
+      "archive_mb": 280.6,
+      "expanded_mb": 281.0,
+      "files": 529,
+      "kind": "image",
+      "subjects_detected": [],
+      "labels_or_folders": {
+        "A": 21,
+        "B": 22,
+        "C": 21,
+        "D": 19,
+        "E": 20,
+        "F": 20,
+        "G": 20,
+        "H": 21,
+        "I": 21,
+        "J": 21,
+        "K": 19,
+        "L": 21,
+        "M": 21,
+        "N": 20,
+        "O": 22,
+        "P": 19,
+        "Q": 19,
+        "R": 20,
+        "S": 20,
+        "T": 21,
+        "U": 20,
+        "V": 20,
+        "W": 20,
+        "X": 19,
+        "Y": 21,
+        "Z": 20
+      }
+    },
+    {
+      "path": "D:\\Hand Gesture Recognition Dataset.zip",
+      "archive_mb": 39.4,
+      "expanded_mb": 35.5,
+      "files": 24000,
+      "kind": "image",
+      "subjects_detected": [],
+      "labels_or_folders": {
+        "0": 1200,
+        "1": 1200,
+        "10": 1200,
+        "11": 1200,
+        "12": 1200,
+        "13": 1200,
+        "14": 1200,
+        "15": 1200,
+        "16": 1200,
+        "17": 1200,
+        "18": 1200,
+        "19": 1200,
+        "2": 1200,
+        "3": 1200,
+        "4": 1200,
+        "5": 1200,
+        "6": 1200,
+        "7": 1200,
+        "8": 1200,
+        "9": 1200
+      }
+    }
+  ],
+  "total_expanded_gb": 0.365,
+  "cap_gb": 25,
+  "copied_or_extracted": false,
+  "warning": "Image archives do not contain verified subject IDs; do not report them as subject-independent."
+}
