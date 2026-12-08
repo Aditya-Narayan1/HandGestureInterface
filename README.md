@@ -20,7 +20,7 @@ The workspace settings route Code Runner to `.venv\Scripts\python.exe` and run i
 
 Create the GitHub repository from this `GestureInterfaceDLAC` project folder and set **Settings → Pages → GitHub Actions**. The included workflow publishes `site/`. `.gitignore` leaves the local virtual environment and bulky image/video copies out of Git; it keeps the compact Numero keypoint archive, source scripts, reports, trained models, and browser site.
 
-## Dataset and training
+## Dataset and training 
 
 The project reads `C:\Users\adity\Desktop\Hand Gesture Dataset Numero` directly. Image filenames now include readable gesture names while alphabet folders and labels preserve the classifier's class order. `gesture_name_mapping.csv` records the name mapping, and the original workbook is backed up. Its workbook gives 21 xy landmarks for each image. Preparation kept 526 rows with valid image/landmark coordinates across 26 letters; it copied those images into `data/numero_yolo` to create a reproducible YOLOv8 detection split and saved normalized landmark features in `data/numero_keypoints.npz`.
 
